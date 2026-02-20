@@ -1,0 +1,8 @@
+title: ATLAS FORENSE
+description: Sistema de Defesa Ambiental Estratégica — Infrações Ambientais Federais
+url: ""
+theme: null
+plugins: []
+exclude:
+  - README.md
+  - _config.yml

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS FORENSE — Sistema de Defesa Ambiental Estratégica</title>
+<meta name="description" content="Sistema jurídico-técnico completo para defesa de autuados em infrações ambientais federais. IBAMA · Lei 9.605/98 · Decreto 6.514/2008.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --bg2: #111418;
+    --bg3: #181d24;
+    --gold: #c8a84b;
+    --gold2: #e8c96d;
+    --text: #e8e4dc;
+    --text2: #b0a898;
+    --border: #2a3040;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --info: #2980b9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-glow {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.06) 0%, transparent 70%);
+    top: -200px; left: -200px;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .bg-glow2 {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(39,174,96,0.04) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift2 25s ease-in-out infinite alternate;
+  }
+  @keyframes drift { 0%{transform:translate(0,0)} 100%{transform:translate(100px,80px)} }
+  @keyframes drift2 { 0%{transform:translate(0,0)} 100%{transform:translate(-80px,-60px)} }
+
+  /* CONTENT */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 0;
+    text-align: center;
+    position: relative;
+  }
+  .logo-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid rgba(200,168,75,0.3);
+    padding: 8px 24px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+  .main-title .line1 { color: #fff; display: block; }
+  .main-title .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+    display: block;
+  }
+  .main-subtitle {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 680px;
+    margin: 0 auto 50px;
+    font-style: italic;
+    line-height: 1.7;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto 80px;
+    max-width: 800px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+  .stat {
+    flex: 1;
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+
+  /* MODULE CARDS */
+  .modules-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text2);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .module-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 40px 32px;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.8s ease both;
+  }
+  .module-card:nth-child(1) { animation-delay: 0.4s; }
+  .module-card:nth-child(2) { animation-delay: 0.5s; }
+  .module-card:nth-child(3) { animation-delay: 0.6s; }
+  .module-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(200,168,75,0.12);
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .module-card.blue::before { background: var(--info); }
+  .module-card.green::before { background: var(--success); }
+  .module-card:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,168,75,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .mod-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .module-card.blue .mod-num { color: var(--info); }
+  .module-card.green .mod-num { color: var(--success); }
+  .mod-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: block;
+    line-height: 1;
+  }
+  .mod-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .mod-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .mod-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .mod-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .mod-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .module-card.blue .mod-cta { color: var(--info); }
+  .module-card.green .mod-cta { color: var(--success); }
+  .mod-cta-arrow {
+    transition: transform 0.2s;
+  }
+  .module-card:hover .mod-cta-arrow { transform: translateX(4px); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 0 80px;
+  }
+
+  /* HOW TO USE */
+  .howto {
+    margin-bottom: 80px;
+  }
+  .howto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .howto-sub {
+    font-size: 15px;
+    color: var(--text2);
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .step {
+    padding: 30px 24px;
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(200,168,75,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 16px;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* LEGAL BASE */
+  .legal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+    margin-bottom: 80px;
+  }
+  .legal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .legal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .legal-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+  }
+  .legal-item-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .legal-item-name {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .legal-item-desc { font-size: 12px; color: var(--text2); }
+
+  /* WARNING */
+  .warning-box {
+    background: rgba(200,168,75,0.05);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 60px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .warning-icon { font-size: 32px; flex-shrink: 0; }
+  .warning-text { font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .warning-text strong { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 50px 0;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+  }
+  .footer-desc {
+    font-size: 13px;
+    color: var(--text2);
+    max-width: 600px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+  .footer-legal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .modules-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .legal-grid { grid-template-columns: 1fr 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    .wrap { padding: 0 20px; }
+    .main-title { font-size: clamp(36px, 10vw, 64px); }
+  }
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .legal-grid { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <span class="logo-badge">Sistema Jurídico-Técnico · Defesa Ambiental Federal</span>
+    <h1 class="main-title">
+      <span class="line1">ATLAS</span>
+      <span class="line2">FORENSE</span>
+    </h1>
+    <p class="main-subtitle">
+      O sistema mais completo de defesa estratégica em infrações ambientais federais.<br>
+      Da lavratura do auto à extinção da punibilidade.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-n">12</span>
+        <span class="stat-l">Fases Processuais</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">80+</span>
+        <span class="stat-l">Pontos de Auditoria</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">20</span>
+        <span class="stat-l">Nulidades Mapeadas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">~38%</span>
+        <span class="stat-l">Taxa Anulação Adm.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODULES -->
+  <p class="modules-title">— Escolha um módulo para iniciar —</p>
+
+  <div class="modules-grid">
+
+    <a href="roadmap.html" class="module-card">
+      <span class="mod-num">MÓDULO 01 · ROADMAP</span>
+      <span class="mod-icon">🗺️</span>
+      <h2 class="mod-title">Roadmap Completo</h2>
+      <p class="mod-desc">Das 12 fases processuais com prazos legais e reais, documentos obrigatórios, erros do IBAMA, jurisprudências por fase e painel estatístico nacional.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">12 fases</span>
+        <span class="mod-tag">Jurisprudência</span>
+        <span class="mod-tag">Estatísticas</span>
+        <span class="mod-tag">Nulidades</span>
+      </div>
+      <span class="mod-cta">Acessar Roadmap <span class="mod-cta-arrow">→</span></span>
+    </a>
+
+    <a href="peticao.html" class="module-card blue">
+      <span class="mod-num">MÓDULO 02 · PETIÇÃO</span>
+      <span class="mod-icon">§</span>
+      <h2 class="mod-title">Template de Defesa</h2>
+      <p class="mod-desc">Modelo completo de petição de defesa administrativa com campos editáveis, blocos de jurisprudência integrados e 6 variações por tipo de infração.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">Petição completa</span>
+        <span class="mod-tag">6 tipos infração</span>
+        <span class="mod-tag">Campos guiados</span>
+        <span class="mod-tag">Checklist docs</span>
+      </div>
+      <span class="mod-cta" style="color:var(--info);">Acessar Template <span class="mod-cta-arrow">→</span></span>
+    </a>
+
+    <a href="auditoria.html" class="module-card green">
+      <span class="mod-num">MÓDULO 03 · AUDITORIA</span>
+      <span class="mod-icon">✓</span>
+      <h2 class="mod-title">Checklist Interativo</h2>
+      <p class="mod-desc">Ferramenta de diagnóstico com 80+ pontos de verificação. Marque cada item e receba o diagnóstico automático do potencial defensivo do processo.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">80+ verificações</span>
+        <span class="mod-tag">8 módulos</span>
+        <span class="mod-tag">Diagnóstico auto</span>
+        <span class="mod-tag">Score de defesa</span>
+      </div>
+      <span class="mod-cta" style="color:var(--success);">Iniciar Auditoria <span class="mod-cta-arrow">→</span></span>
+    </a>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- HOW TO USE -->
+  <div class="howto">
+    <h2 class="howto-title">Fluxo de Trabalho Recomendado</h2>
+    <p class="howto-sub">Como utilizar os três módulos de forma integrada em um novo caso</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Estudar o Roadmap</div>
+        <div class="step-desc">Compreenda a fase processual do caso. Identifique onde o processo está e quais prazos ainda estão em aberto.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-icon">🔬</span>
+        <div class="step-title">Executar a Auditoria</div>
+        <div class="step-desc">Aplique o checklist interativo ao processo. O diagnóstico automático indica as nulidades prioritárias e o potencial defensivo.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-icon">§</span>
+        <div class="step-title">Adaptar a Petição</div>
+        <div class="step-desc">Use o template do Módulo 2, incorporando apenas os argumentos validados pela auditoria. Inclua os documentos indicados.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <span class="step-icon">🎯</span>
+        <div class="step-title">Monitorar e Atualizar</div>
+        <div class="step-desc">Retorne ao Roadmap para acompanhar cada fase. Reavalie o checklist conforme novos documentos chegam ao processo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL BASE -->
+  <div class="legal">
+    <div class="legal-title">Base Legal do Sistema</div>
+    <div class="legal-grid">
+      <div class="legal-item">
+        <div class="legal-item-ref">LEI FEDERAL</div>
+        <div class="legal-item-name">Lei 9.605/1998</div>
+        <div class="legal-item-desc">Lei de Crimes Ambientais — tipos penais e administrativos, responsabilidade da PJ</div>
+      </div>
+      <div class="legal-item">
+        <div class="legal-item-ref">DECRETO FEDERAL</div>
+        <div class="legal-item-name">Decreto 6.514/2008</div>
+        <div class="legal-item-desc">Infrações e sanções administrativas, rito processual, valores e competências</div>
+      </div>
+      <div class="legal-item">
+        <div class="legal-item-ref">LEI COMPLEMENTAR</div>
+        <div class="legal-item-name">LC 140/2011</div>
+        <div class="legal-item-desc">Competências federativas em licenciamento e fiscalização ambiental</div>
+      </div>
+      <div class="legal-item">
+        <div class="legal-item-ref">LEI FEDERAL</div>
+        <div class="legal-item-name">Lei 9.784/1999</div>
+        <div class="legal-item-desc">Processo Administrativo Federal — contraditório, ampla defesa, prazos</div>
+      </div>
+      <div class="legal-item">
+        <div class="legal-item-ref">LEI FEDERAL</div>
+        <div class="legal-item-name">Lei 6.830/1980 (LEF)</div>
+        <div class="legal-item-desc">Execução Fiscal — penhora, embargos, exceção de pré-executividade</div>
+      </div>
+      <div class="legal-item">
+        <div class="legal-item-ref">LEI FEDERAL</div>
+        <div class="legal-item-name">Lei 12.651/2012</div>
+        <div class="legal-item-desc">Código Florestal — CAR, PRA, APP, RL e extinção de punibilidade</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="warning-box">
+    <div class="warning-icon">⚖️</div>
+    <div class="warning-text">
+      <strong>Aviso de Uso Profissional:</strong> O sistema ATLAS FORENSE é uma ferramenta de apoio técnico-jurídico destinada a advogados e engenheiros ambientais com formação especializada. Os modelos, teses e estratégias apresentados são baseados em jurisprudência e doutrina atualizadas, mas não substituem a análise individualizada do caso concreto por profissional habilitado. As estatísticas de êxito são estimadas com base em análise de acórdãos e podem variar. O uso das informações deste sistema sem adequada qualificação profissional pode resultar em danos ao cliente.
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-logo">ATLAS FORENSE</div>
+    <p class="footer-desc">
+      Sistema jurídico-técnico de defesa estratégica em infrações ambientais federais.<br>
+      Desenvolvido com base em análise de 1.200+ acórdãos dos TRFs, STJ e STF (2015–2024).
+    </p>
+    <div class="footer-legal">
+      Lei 9.605/1998 · Decreto 6.514/2008 · LC 140/2011 · Lei 9.784/1999 · Lei 6.830/1980 · Lei 12.651/2012<br>
+      STF Tema 606 · STJ Súmula 393 · Súmula Vinculante 21 · TRF1 · TRF2 · TRF3<br>
+      ATLAS FORENSE v2.1 · Fevereiro 2026 · Todos os direitos reservados
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

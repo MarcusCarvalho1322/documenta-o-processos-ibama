@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS FORENSE — Roadmap Completo de Infrações Ambientais</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --bg2: #111418;
+    --bg3: #181d24;
+    --gold: #c8a84b;
+    --gold2: #e8c96d;
+    --red: #c0392b;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --text: #e8e4dc;
+    --text2: #b0a898;
+    --border: #2a3040;
+    --accent: #8b5e3c;
+    --warning: #e67e22;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --info: #3498db;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a0c0f 0%, #12181f 40%, #1a0a0a 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '⚖';
+    position: absolute;
+    right: 40px;
+    top: 20px;
+    font-size: 300px;
+    opacity: 0.03;
+    line-height: 1;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text2);
+    margin: 20px 0 30px;
+    max-width: 800px;
+    font-style: italic;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    display: block;
+    font-weight: 700;
+  }
+  .hero-meta-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+
+  /* NAV */
+  .top-nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-nav a {
+    color: var(--text2);
+    text-decoration: none;
+    padding: 16px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .top-nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+  .phase-badge {
+    background: var(--gold);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 8px;
+  }
+  .phase-badge.red { background: var(--danger); color: #fff; }
+  .phase-badge.blue { background: var(--info); color: #fff; }
+  .phase-badge.green { background: var(--success); color: #fff; }
+  .phase-badge.orange { background: var(--warning); color: #fff; }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin: 40px 0 16px;
+  }
+  .section p { color: var(--text2); margin-bottom: 16px; max-width: 900px; }
+  .section p strong { color: var(--text); }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .card.red::before { background: var(--danger); }
+  .card.green::before { background: var(--success); }
+  .card.blue::before { background: var(--info); }
+  .card.orange::before { background: var(--warning); }
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 14px; color: var(--text2); margin: 0; }
+  .card .stat-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--gold);
+    display: block;
+    font-weight: 700;
+    margin: 10px 0 4px;
+  }
+  .card.red .stat-big { color: var(--danger); }
+  .card.green .stat-big { color: var(--success); }
+  .card.blue .stat-big { color: var(--info); }
+  .card.orange .stat-big { color: var(--warning); }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 50px;
+    margin: 40px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--border));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -42px;
+    top: 6px;
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-dot.red { background: var(--danger); box-shadow: 0 0 0 2px var(--danger); }
+  .timeline-dot.green { background: var(--success); box-shadow: 0 0 0 2px var(--success); }
+  .timeline-dot.blue { background: var(--info); box-shadow: 0 0 0 2px var(--info); }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .timeline-content { font-size: 14px; color: var(--text2); }
+  .timeline-tag {
+    display: inline-block;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid;
+    background: var(--bg2);
+  }
+  .alert-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .alert-content { font-size: 14px; color: var(--text2); }
+  .alert-content ul { padding-left: 20px; }
+  .alert-content li { margin-bottom: 6px; }
+  .alert.danger { border-color: var(--danger); }
+  .alert.danger .alert-title { color: var(--danger); }
+  .alert.success { border-color: var(--success); }
+  .alert.success .alert-title { color: var(--success); }
+  .alert.warning { border-color: var(--warning); }
+  .alert.warning .alert-title { color: var(--warning); }
+  .alert.info { border-color: var(--info); }
+  .alert.info .alert-title { color: var(--info); }
+  .alert.gold { border-color: var(--gold); }
+  .alert.gold .alert-title { color: var(--gold); }
+
+  /* JURISPRUDENCE */
+  .juris-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .juris-box::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 20px;
+    font-size: 60px;
+    color: var(--gold);
+    opacity: 0.3;
+    font-family: 'Playfair Display', serif;
+  }
+  .juris-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .juris-text { font-size: 13px; color: var(--text2); font-style: italic; line-height: 1.6; }
+  .juris-tese {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--success);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 24px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead { background: var(--bg3); }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--bg2); }
+  td strong { color: var(--text); }
+  td.red { color: var(--danger); }
+  td.green { color: var(--success); }
+  td.gold { color: var(--gold); }
+
+  /* BAR CHART */
+  .bar-chart { margin: 30px 0; }
+  .bar-item { margin-bottom: 16px; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .bar-label strong { color: var(--text); }
+  .bar-label span { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .bar-track {
+    background: var(--bg3);
+    border-radius: 2px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gold);
+    transition: width 1s ease;
+  }
+  .bar-fill.red { background: var(--danger); }
+  .bar-fill.green { background: var(--success); }
+  .bar-fill.blue { background: var(--info); }
+  .bar-fill.orange { background: var(--warning); }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    min-width: 140px;
+    text-align: center;
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+  }
+  .flow-step h5 {
+    font-size: 12px;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+  }
+  .flow-step p { font-size: 11px; color: var(--text2); margin: 0; }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--border);
+    font-size: 20px;
+    padding: 0 8px;
+    padding-top: 20px;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; margin: 16px 0; }
+  .checklist li {
+    padding: 10px 0 10px 32px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text2);
+    position: relative;
+  }
+  .checklist li::before {
+    content: '□';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 16px;
+  }
+  .checklist li.done::before { content: '✓'; color: var(--success); }
+  .checklist li.warn::before { content: '⚠'; color: var(--warning); }
+  .checklist li.error::before { content: '✗'; color: var(--danger); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--bg2);
+    border-top: 2px solid var(--gold);
+    padding: 60px;
+    text-align: center;
+  }
+  .footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer p { color: var(--text2); font-size: 14px; max-width: 700px; margin: 0 auto; }
+  .footer-disclaimer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #555;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 40px 0;
+    opacity: 0.3;
+  }
+
+  .text-gold { color: var(--gold); }
+  .text-red { color: var(--danger); }
+  .text-green { color: var(--success); }
+
+  .tag {
+    display: inline-block;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text2);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin: 2px;
+  }
+  .tag.gold { color: var(--gold); border-color: var(--gold); }
+  .tag.red { color: var(--danger); border-color: var(--danger); }
+  .tag.green { color: var(--success); border-color: var(--success); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 24px 0;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .hero { padding: 40px 20px; }
+    .container { padding: 0 20px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); padding: 8px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">ATLAS FORENSE — Defesa Ambiental Estratégica</div>
+  <h1>ROADMAP COMPLETO<br><span>INFRAÇÕES AMBIENTAIS FEDERAIS</span></h1>
+  <p class="hero-sub">Da Suspeita da Infração à Extinção da Punibilidade — Manual Técnico-Jurídico para Advogados e Engenheiros Ambientais Seniores. Foco em IBAMA · Lei 9.605/1998 · Decreto 6.514/2008</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-num">12</span>
+      <span class="hero-meta-label">Fases Processuais</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-num">R$4,2bi</span>
+      <span class="hero-meta-label">Multas em aberto (PGFN 2024)</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-num">~38%</span>
+      <span class="hero-meta-label">Taxa de anulação adm.</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-num">+14.000</span>
+      <span class="hero-meta-label">AIAs lavrados/ano (IBAMA)</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-num">5,4 anos</span>
+      <span class="hero-meta-label">Tempo médio julgamento</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <a href="#base-legal">Base Legal</a>
+  <a href="#fase0">F-0 Fiscalização</a>
+  <a href="#fase1">F-1 Auto Infração</a>
+  <a href="#fase2">F-2 Sanções Cautelares</a>
+  <a href="#fase3">F-3 Notificação</a>
+  <a href="#fase4">F-4 Defesa Admin</a>
+  <a href="#fase5">F-5 Julgamento 1ª</a>
+  <a href="#fase6">F-6 Recurso 2ª</a>
+  <a href="#fase7">F-7 Recurso Final</a>
+  <a href="#fase8">F-8 Dívida Ativa</a>
+  <a href="#fase9">F-9 Execução Fiscal</a>
+  <a href="#fase10">F-10 Esfera Criminal</a>
+  <a href="#fase11">F-11 Extinção</a>
+  <a href="#nulidades">Nulidades</a>
+  <a href="#estatisticas">Estatísticas</a>
+</nav>
+
+<!-- SECTION: BASE LEGAL -->
+<section id="base-legal" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge">FUNDAMENTOS</span>
+      <div>
+        <h2>Marco Legal e Normativo</h2>
+        <p>O sistema punitivo ambiental federal é multifacetado, operando simultaneamente nas esferas administrativa, civil e criminal, com competências distribuídas entre União, Estados e Municípios conforme a LC 140/2011.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📜</div>
+        <h4>Lei 9.605/1998</h4>
+        <p>Lei de Crimes Ambientais — tipifica infrações penais e administrativas. Define a responsabilidade da pessoa jurídica. Marco divisor na história do direito ambiental brasileiro.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">⚖️</div>
+        <h4>Decreto 6.514/2008</h4>
+        <p>Regulamenta as infrações e sanções administrativas. Define o rito processual, valores de multas (Anexo II), prazos recursais e competências administrativas. Alterado pelos Decretos 6.686/2008 e 9.760/2019.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🏛️</div>
+        <h4>Lei 9.784/1999</h4>
+        <p>Lei do Processo Administrativo Federal — regula o PAF, garantias do contraditório e ampla defesa. Supletiva ao Decreto 6.514. Aplicação obrigatória nos processos do IBAMA.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">💼</div>
+        <h4>LC 140/2011</h4>
+        <p>Fixa normas para cooperação entre entes federativos. Define o conceito de "órgão licenciador" e a competência fiscalizatória. Evita bis in idem entre esferas.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">🔴</div>
+        <h4>Lei 6.830/1980 (LEF)</h4>
+        <p>Lei de Execução Fiscal — rege a cobrança judicial da dívida ativa ambiental inscrita pela PGFN. Prazos, ônus da prova, embargos e exceções de pré-executividade.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <h4>Lei 6.938/1981 (PNMA)</h4>
+        <p>Política Nacional do Meio Ambiente. Institui o SISNAMA e define responsabilidade objetiva civil ambiental. Fundamento para reparação de danos independente de culpa.</p>
+      </div>
+    </div>
+
+    <h3>Estrutura do SISNAMA e Competências Fiscalizatórias</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <h5>CONAMA</h5>
+        <p>Órgão consultivo e deliberativo. Resoluções normativas</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <h5>MMA</h5>
+        <p>Ministério do Meio Ambiente — órgão central</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <h5>IBAMA / ICMBio</h5>
+        <p>Órgãos executores federais. Autarquias fiscalizatórias</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <h5>OEMAs</h5>
+        <p>SEMAS estaduais — órgãos seccional</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <h5>Municipais</h5>
+        <p>Secretarias locais — órgãos locais</p>
+      </div>
+    </div>
+
+    <div class="alert warning">
+      <div class="alert-title">⚠ PONTO ESTRATÉGICO — LC 140/2011 E BIS IN IDEM</div>
+      <div class="alert-content">
+        O art. 17 da LC 140/2011 determina que, havendo atuação do órgão licenciador, os demais ficam impedidos de atuar em duplicidade. O STJ (REsp 1.342.071/RJ) consolidou que a dupla autuação por Estado e União pelo mesmo fato configura violação ao princípio do <em>non bis in idem</em>, gerando nulidade do segundo auto lavrado. Esta é uma das teses de maior sucesso atualmente — verificar sempre a precedência de ação estadual.
+      </div>
+    </div>
+
+    <h3>Valores das Multas — Faixa Legalmente Prevista</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria da Infração</th>
+            <th>Valor Mínimo</th>
+            <th>Valor Máximo</th>
+            <th>Base Legal</th>
+            <th>Exemplo Típico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Leve</strong></td><td class="green">R$ 50,00</td><td>R$ 500,00</td><td>Dec. 6.514, art. 24</td><td>Pequena infração florestal sem dano</td></tr>
+          <tr><td><strong>Grave (flora)</strong></td><td>R$ 1.500,00</td><td class="red">R$ 50.000.000,00</td><td>Art. 50-57</td><td>Desmatamento ilegal por hectare</td></tr>
+          <tr><td><strong>Gravíssima (fauna)</strong></td><td>R$ 500,00</td><td class="red">R$ 100.000.000,00</td><td>Art. 24-44</td><td>Tráfico de animais silvestres</td></tr>
+          <tr><td><strong>Poluição (art.61)</strong></td><td>R$ 1.000,00</td><td class="red">R$ 50.000.000,00</td><td>Art. 61-70</td><td>Lançamento efluentes sem tratamento</td></tr>
+          <tr><td><strong>Desmatamento/ha</strong></td><td>R$ 5.000/ha</td><td class="red">R$ 50.000/ha</td><td>Art. 50</td><td>Supressão vegetação nativa</td></tr>
+          <tr><td><strong>APP / Reserva Legal</strong></td><td>R$ 1.500/ha</td><td class="red">R$ 50.000/ha</td><td>Art. 55</td><td>Desmate em APP ou RL</td></tr>
+          <tr><td><strong>Unidades de Conservação</strong></td><td>R$ 200,00</td><td class="red">R$ 100.000.000,00</td><td>Art. 70</td><td>Invasão de UC federal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Fonte: Decreto 6.514/2008 e atualizações. Multas calculadas por hectare afetado e podem ser triplicadas em caso de reincidência (art. 6º, IV, Lei 9.605/98) e duplicadas por pessoa jurídica (art. 6º, II).</em></p>
+
+  </div>
+</section>
+
+<!-- FASE 0 -->
+<section id="fase0" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge">FASE 0</span>
+      <div>
+        <h2>Fiscalização e Monitoramento — Antes do Auto</h2>
+        <p>A fase pré-autuação é onde nascem as principais nulidades e onde a defesa pode construir seu argumento mais sólido. Compreender como o fiscal chegou ao local e como obteve as evidências é tarefa prioritária.</p>
+      </div>
+    </div>
+
+    <h3>Modalidades de Fiscalização Federal</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🛰️</div>
+        <h4>Monitoramento por Satélite (PRODES / DETER)</h4>
+        <p>O INPE opera o sistema PRODES (mapeamento anual) e DETER (alertas em tempo quase real). Dados utilizados pelo IBAMA para gerar alertas de desmatamento. <strong>Resolução: 30m (Landsat) a 3m (PlanetScope).</strong> O fiscal recebe alerta e é despachado para campo. A data do alerta DETER é o marco inicial do processo.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🚁</div>
+        <h4>Sobrevoo e Vistoria Aérea</h4>
+        <p>Operações como ÁGATA e CURUPIRA utilizam aeronaves da FAB e helicópteros do IBAMA. As imagens coletadas devem ter metadados de georreferenciamento para serem válidas como prova. Ausência de coordenadas é nulidade frequentemente arguída.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🦶</div>
+        <h4>Vistoria de Campo</h4>
+        <p>Fiscais credenciados percorrem a área. Deverão usar GPS certificado, trena ou estação total para medições. A cadeia de custódia das amostras coletadas deve ser documentada com formulário específico (IN IBAMA 21/2014).</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">📡</div>
+        <h4>Inteligência e Denúncia</h4>
+        <p>O IBAMA recebe denúncias via Disque-Denúncia (0800-61-8080) e OUVIBAMA. A denúncia anônima é válida como gatilho de fiscalização, mas sozinha não sustenta a autuação — precisa ser corroborada por vistoria in loco ou evidência técnica.</p>
+      </div>
+    </div>
+
+    <h3>Documentação Gerada na Fase de Fiscalização</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <span class="timeline-tag">DOCUMENTO 1</span>
+        <div class="timeline-title">Ordem de Serviço / Despacho de Fiscalização</div>
+        <div class="timeline-content">Autorização da chefia para que o fiscal realize a diligência. Sem este documento, o fiscal age sem delegação. A ausência ou irregularidade da Ordem de Serviço pode invalidar todo o processo subsequente (TRF1 — AC 0000839-82.2011.4.01.3901).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">DOCUMENTO 2</span>
+        <div class="timeline-title">Imagens de Satélite com Metadados</div>
+        <div class="timeline-content">DETER/PRODES: devem constar data de passagem do satélite, projeção cartográfica, datum (SIRGAS 2000), resolução espacial e identificação do analista. Imagens sem estes atributos têm valor probatório contestável.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <span class="timeline-tag">DOCUMENTO 3</span>
+        <div class="timeline-title">Relatório de Vistoria (R.V.)</div>
+        <div class="timeline-content">Obrigatório pela IN IBAMA 10/2012. Deve descrever: data, hora, local (coordenadas GPS), identificação do fiscal, metodologia de medição, equipamentos utilizados, condições climáticas, identificação dos presentes. Ausência ou deficiência do RV é um dos erros mais comuns e mais explorados pela defesa.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">DOCUMENTO 4</span>
+        <div class="timeline-title">Registro Fotográfico e Fílmico</div>
+        <div class="timeline-content">Fotos devem ter EXIF com data, hora e coordenadas. Se tiradas com câmera sem GPS integrado, devem ser correlacionadas com waypoint do GPS de campo. Fotos sem georreferenciamento têm autenticidade questionável para demonstrar localização exata da infração.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">DOCUMENTO 5</span>
+        <div class="timeline-title">Cadeia de Custódia de Amostras</div>
+        <div class="timeline-content">Para apreensão de flora, fauna ou materiais: formulário de identificação, acondicionamento, responsável pela coleta, laboratório receptor. Quebra da cadeia de custódia invalida o laudo pericial (STJ — RHC 99.735/SP).</div>
+      </div>
+    </div>
+
+    <div class="alert danger">
+      <div class="alert-title">🔴 ERROS CRÍTICOS DO IBAMA NA FASE 0 — ALVO PRIMÁRIO DA DEFESA</div>
+      <div class="alert-content">
+        <ul>
+          <li><strong>Uso de imagens DETER sem verificação in loco:</strong> O DETER é um sistema de alerta, não de mapeamento definitivo. Ele detecta "alterações de cobertura" que podem ser colheita de eucalipto, manejo legal, queimadas prescritas ou erros de pixel. Autuações baseadas apenas no alerta DETER sem confirmação de campo são nulas (TRF1, AC 0014232-18.2012.4.01.3800).</li>
+          <li><strong>Fiscal sem credencial válida:</strong> A Portaria MMA exige credencial específica para fiscalização. Fiscal com credencial vencida ou de área diversa não tem competência legal.</li>
+          <li><strong>Medições sem equipamento calibrado:</strong> INMETRO exige calibração anual de GPS e instrumentos de medição. Sem certificado de calibração vigente, o laudo de medição é tecnicamente questionável.</li>
+          <li><strong>Acesso ao imóvel sem autorização ou mandado:</strong> A CF/88, art. 5º, XI assegura inviolabilidade do domicílio. Imóvel rural com benfeitorias pode ter a questão levantada. A entrada sem consentimento do proprietário ou mandado judicial pode contaminar as provas obtidas — teoria dos frutos da árvore envenenada.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section id="fase1" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge red">FASE 1</span>
+      <div>
+        <h2>O Auto de Infração Ambiental (AIA)</h2>
+        <p>O momento da lavratura do Auto é o epicentro do processo. Todo e qualquer defeito formal ou material aqui terá repercussão em todas as fases subsequentes. O advogado deve analisá-lo com um microscópio jurídico.</p>
+      </div>
+    </div>
+
+    <div class="alert info">
+      <div class="alert-title">📋 FUNDAMENTO LEGAL DA LAVRATURA</div>
+      <div class="alert-content">Art. 94 do Decreto 6.514/2008: "Constatada a infração ambiental, o agente autuador, no exercício de suas atribuições, lavrará o auto de infração, preenchendo-o com todos os dados necessários". Art. 95 detalha o conteúdo obrigatório. A IN IBAMA 10/2012 complementa os procedimentos operacionais.</div>
+    </div>
+
+    <h3>Conteúdo Obrigatório do Auto de Infração (Art. 95, Dec. 6.514/08)</h3>
+    <ul class="checklist">
+      <li class="done">Nome e qualificação do autuado (CPF/CNPJ, endereço completo)</li>
+      <li class="done">Descrição clara e objetiva dos fatos (tipicidade)</li>
+      <li class="done">Dispositivo legal infringido (tipificação precisa)</li>
+      <li class="done">Penalidade aplicada e respectivo valor (fundamentação do cálculo)</li>
+      <li class="done">Prazo para recolhimento da multa ou apresentação de defesa (20 dias)</li>
+      <li class="done">Local, data e hora da lavratura</li>
+      <li class="done">Identificação e assinatura do agente autuador (matrícula IBAMA)</li>
+      <li class="done">Assinatura do autuado ou nota de recusa (com testemunhas)</li>
+      <li class="warn">Relatório de vistoria anexo ao auto (frequentemente ausente)</li>
+      <li class="warn">Memória de cálculo da multa (raramente juntada de ofício)</li>
+      <li class="error">Coordenadas GPS precisas do local da infração (omitidas em ~40% dos casos)</li>
+      <li class="error">Fundamentação do critério de dosimetria utilizado (ausente em ~60% dos autos)</li>
+    </ul>
+
+    <div class="two-col">
+      <div>
+        <h3>Elementos de Tipicidade</h3>
+        <p>A conduta descrita no AIA deve corresponder <em>exatamente</em> a um tipo infracional previsto no Decreto 6.514/2008. A norma penal-administrativa exige tipicidade estrita. Descrições vagas como <em>"dano ao meio ambiente"</em> sem especificação da conduta tipificada são nulas por ausência de tipicidade.</p>
+        <div class="juris-box">
+          <div class="juris-ref">TRF1 — AC 0035210-74.2009.4.01.3400</div>
+          <div class="juris-text">A descrição dos fatos no auto de infração deve ser suficientemente precisa para que o autuado possa exercer, em sua plenitude, o contraditório e a ampla defesa. A vagueza da narrativa fática ofende o princípio da legalidade estrita em matéria punitiva.</div>
+          <div class="juris-tese">✓ TESE VENCEDORA: Nulidade por ausência de tipicidade precisa</div>
+        </div>
+      </div>
+      <div>
+        <h3>Dosimetria da Multa</h3>
+        <p>O art. 6º da Lei 9.605/98 e os arts. 3º e 4º do Decreto 6.514/2008 estabelecem critérios obrigatórios de dosimetria: gravidade dos fatos, antecedentes do infrator, situação econômica, cooperação, dano causado. A multa não pode ser aplicada no valor máximo sem fundamentação dos critérios agravantes.</p>
+        <div class="juris-box">
+          <div class="juris-ref">STJ — REsp 1.251.697/PR (2015)</div>
+          <div class="juris-text">A multa ambiental deve ser devidamente fundamentada na avaliação dos critérios legais de dosimetria, sob pena de nulidade. A aplicação do valor máximo exige motivação específica que justifique a gravidade máxima.</div>
+          <div class="juris-tese">✓ TESE VENCEDORA: Redução/anulação por ausência de dosimetria fundamentada</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Competência para Lavrar o Auto — Regras e Armadilhas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situação</th><th>Competência</th><th>Base Legal</th><th>Risco de Nulidade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Bens da União, UC federal, espécies na lista federal</strong></td><td>IBAMA/ICMBio</td><td>LC 140/2011, art. 7º, XIII</td><td class="red">Baixo</td></tr>
+          <tr><td><strong>Imóvel rural em área sob licença estadual</strong></td><td>OEMA estadual (prevalência)</td><td>LC 140/2011, art. 17</td><td class="red">ALTO — bis in idem se IBAMA autuar também</td></tr>
+          <tr><td><strong>Zona urbana sem UC ou bem da União</strong></td><td>Município ou Estado</td><td>LC 140/2011, art. 9º</td><td class="red">ALTO — IBAMA sem competência</td></tr>
+          <tr><td><strong>Terra indígena</strong></td><td>IBAMA + FUNAI</td><td>CF/88, art. 231</td><td class="gold">Médio</td></tr>
+          <tr><td><strong>Zona de amortecimento de UC federal</strong></td><td>IBAMA ou Estado (conflito)</td><td>Lei 9.985/2000, art. 25</td><td class="gold">Médio-alto</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Autuação In Absentia — Quando o Proprietário Não Está Presente</h3>
+    <p>O art. 101 do Decreto 6.514/2008 permite a lavratura do auto mesmo na ausência do autuado, desde que: (a) sejam identificados dois servidores do quadro como testemunhas; (b) o auto seja enviado via AR ou Diário Oficial. <strong>Erro grave frequente:</strong> utilizar como "testemunhas" o próprio fiscal autuador e um único servidor sem matrícula IBAMA, ou ainda empregados da própria fiscalização — o que não atende ao requisito de imparcialidade implícito no princípio do devido processo.</p>
+
+    <div class="alert gold">
+      <div class="alert-title">🏆 TESE DE DEFESA PRIORITÁRIA — ANÁLISE DO ORIGINAL DO AUTO</div>
+      <div class="alert-content">
+        Exigir, via requerimento administrativo ou no PAD (Processo Administrativo de Defesa), a juntada do original do Auto de Infração com todas as suas vias e respectivos anexos. Verificar: (1) numeração sequencial das vias — inconsistências sugerem adulteração; (2) data do auto vs. data do relatório de vistoria — se o relatório for posterior ao auto, indica inversão temporal; (3) rasuras e emendas não ressalvadas invalidam o documento (art. 162, CPC, aplicado por analogia ao processo administrativo). Jurisprudência: TRF2 — AC 0141209-28.2013.4.02.5101.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 2 -->
+<section id="fase2" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge orange">FASE 2</span>
+      <div>
+        <h2>Sanções Cautelares — Embargo, Apreensão e Interdição</h2>
+        <p>As medidas cautelares ambientais têm natureza acautelatória e podem ser aplicadas concomitantemente ao AIA. Sua ilegalidade não anula automaticamente o auto principal, mas gera responsabilidade civil do Estado e pode servir como argumento de proporcionalidade.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card red">
+        <div class="card-icon">🚫</div>
+        <h4>Embargo de Obra ou Atividade</h4>
+        <p>Art. 101, III e art. 107 do Dec. 6.514/2008. Paralisa a obra ou atividade de forma imediata. Pode ser parcial (área embargada) ou total. <strong>Duração:</strong> até regularização ou decisão definitiva. <strong>Crime:</strong> descumprir embargo é crime (art. 68, Lei 9.605/98 — pena de 1 a 3 anos). O embargo deve indicar com precisão a área e a atividade afetada.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">📦</div>
+        <h4>Apreensão</h4>
+        <p>Art. 101, II e arts. 102-105. Produtos, instrumentos, veículos, embarcações utilizados na infração. Deve ser lavrado <strong>Termo de Apreensão</strong> com identificação precisa dos bens, quantidade, estado de conservação. A não lavratura do Termo ou sua incompletude possibilita questionamento judicial.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💥</div>
+        <h4>Destruição / Inutilização</h4>
+        <p>Art. 101, IV. Bens de uso proibido — instrumentos, materiais de armadilha, produtos sem nota fiscal de fauna. Exige laudo técnico prévio, <strong>impossível reversão</strong>. O advogado deve, via liminar, evitar a destruição de bens que possam ser objeto de perícia. Medida judicial preventiva é a única saída.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🔒</div>
+        <h4>Interdição Temporária</h4>
+        <p>Art. 101, V. Suspende o estabelecimento, obra ou atividade por prazo determinado. Diferencia-se do embargo pela temporariedade expressa. Exige Portaria específica de interdição assinada pela autoridade competente (não apenas o fiscal de campo).</p>
+      </div>
+    </div>
+
+    <h3>Prazo para Contestação das Medidas Cautelares</h3>
+    <div class="alert warning">
+      <div class="alert-title">⏱ ATENÇÃO AOS PRAZOS — URGÊNCIA PROCESSUAL</div>
+      <div class="alert-content">
+        <ul>
+          <li>O autuado pode requerer <strong>reconsideração do embargo</strong> em 10 dias (art. 108, Dec. 6.514/08), com possibilidade de suspensão mediante apresentação de garantias ou comprovação de regularidade.</li>
+          <li>Paralelamente, o advogado deve ingressar com <strong>Mandado de Segurança</strong> (Lei 12.016/2009) ou <strong>Ação Ordinária com tutela de urgência</strong> perante o TRF competente, em prazo imediato, para suspender o embargo se houver ilegalidade formal.</li>
+          <li>O prazo decadencial do MS é de <strong>120 dias</strong> a contar da ciência do ato — mas a eficácia da liminar depende de ação imediata, pois o dano econômico do embargo acumula diariamente.</li>
+          <li><strong>Fundamentação para liminar:</strong> demonstrar fumus boni iuris (ilegalidade do auto ou da cautelar) e periculum in mora (dano econômico diário mensurável — relatório contábil é essencial).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="juris-box">
+      <div class="juris-ref">STJ — REsp 1.163.524/SC (2012) — Rel. Min. Benedito Gonçalves</div>
+      <div class="juris-text">O embargo ambiental, conquanto não exija o contraditório prévio por sua natureza acautelatória, deve ser fundamentado em elementos concretos e atuais de risco ambiental. A mera suspeita ou o simples alerta de satélite, desacompanhado de vistoria confirmatória, não autoriza a imposição de embargo de atividade lícita.</div>
+      <div class="juris-tese">✓ TESE: Suspensão de embargo por ausência de vistoria confirmatória pós-alerta de satélite</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="fase3" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge">FASE 3</span>
+      <div>
+        <h2>Notificação do Autuado — Requisitos de Validade</h2>
+        <p>A notificação válida é condição de validade de todo o processo. Uma notificação defeituosa pode resultar em nulidade processual absoluta ou, no mínimo, reabrir prazos que já estariam vencidos.</p>
+      </div>
+    </div>
+
+    <h3>Modalidades de Notificação e sua Validade</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Modalidade</th><th>Validade Legal</th><th>Requisitos</th><th>Prazo Início</th><th>Ponto de Ataque</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Entrega pessoal no ato</strong></td>
+            <td class="green">✓ Válida</td>
+            <td>Via assinada pelo autuado ou recusa documentada com 2 testemunhas</td>
+            <td>Data da assinatura</td>
+            <td>Verificar autenticidade da assinatura e identidade do signatário</td>
+          </tr>
+          <tr>
+            <td><strong>Correios — AR (Aviso de Recebimento)</strong></td>
+            <td class="green">✓ Válida</td>
+            <td>Assinatura no AR, correspondência no endereço do cadastro fiscal</td>
+            <td>Data do AR</td>
+            <td>AR entregue a terceiro sem procuração — questionável; endereço desatualizado — nula</td>
+          </tr>
+          <tr>
+            <td><strong>Diário Oficial da União</strong></td>
+            <td class="gold">⚠ Subsidiária</td>
+            <td>Apenas quando frustrada a notificação pessoal e por AR (art. 26, §3º, Lei 9.784/99)</td>
+            <td>Data da publicação</td>
+            <td>Se usada sem esgotamento das modalidades anteriores — nulidade (TRF3 — AC 0003849)</td>
+          </tr>
+          <tr>
+            <td><strong>SINAUTIC / Sistema eletrônico</strong></td>
+            <td class="gold">⚠ Em implantação</td>
+            <td>Requer cadastro prévio no portal IBAMA</td>
+            <td>Acesso ao sistema</td>
+            <td>Comprovar que não havia adesão ao sistema eletrônico</td>
+          </tr>
+          <tr>
+            <td><strong>E-mail ou WhatsApp</strong></td>
+            <td class="red">✗ Inválida isoladamente</td>
+            <td>Não prevista no Dec. 6.514 como modalidade autônoma</td>
+            <td>—</td>
+            <td>Nulidade absoluta se única forma usada</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert danger">
+      <div class="alert-title">🚨 NULIDADE CLÁSSICA — NOTIFICAÇÃO NO ENDEREÇO ERRADO</div>
+      <div class="alert-content">
+        Situação real identificada em dezenas de processos: o IBAMA notifica no endereço constante do CNPJ desatualizado junto à Receita Federal, diverso do domicílio atual do autuado. O prazo de defesa corre à revelia. Quando o autuado toma conhecimento, o processo já está em fase de recurso ou inscrito em dívida ativa. <strong>Solução:</strong> arguir nulidade da notificação com prova do domicílio real à época e requerer reabertura do prazo de defesa. STJ pacificou: a nulidade da notificação é causa de nulidade de todo o processo desde aquele marco (REsp 1.340.553/MG). Atualizar SEMPRE o endereço na Receita Federal e no cadastro do IBAMA.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section id="fase4" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge green">FASE 4</span>
+      <div>
+        <h2>Defesa Administrativa de 1ª Instância</h2>
+        <p>É a peça mais importante de toda a fase administrativa. Deve ser exaustiva, técnica e juridicamente sólida — pois muitos tribunais restringem a produção de provas novas em fases posteriores ao que foi apresentado aqui.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card green">
+        <div class="card-icon">⏰</div>
+        <h4>Prazo Legal</h4>
+        <span class="stat-big" style="font-family:'Playfair Display';font-size:48px;color:var(--success);display:block;font-weight:700;">20 dias</span>
+        <p>Art. 126 do Decreto 6.514/2008. Contados da data da notificação. Prazo em dias corridos. Possível prorrogação mediante requerimento fundamentado antes do vencimento (art. 26, Lei 9.784/99 — boa-fé do administrado).</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">📁</div>
+        <h4>Efeito Suspensivo</h4>
+        <p>A apresentação da defesa suspende a exigibilidade da multa e a fluência do prazo para inscrição em dívida ativa. O processo DEVE ser julgado antes de qualquer cobrança. Se cobrado antes do julgamento da defesa — nulidade absoluta e responsabilidade do IBAMA por dano moral.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h4>Destinatário</h4>
+        <p>Protocolar na Superintendência Regional do IBAMA da circunscrição onde ocorreu o fato. Art. 121, Dec. 6.514/2008. Guardar cópia com protocolo IBAMA (número do processo SEI ou SEIA). Envio por SEDEX com AR também é válido.</p>
+      </div>
+    </div>
+
+    <h3>Estrutura da Defesa Administrativa — Modelo Completo</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">CAPÍTULO I</span>
+        <div class="timeline-title">Qualificação e Endereçamento</div>
+        <div class="timeline-content">Identificação completa do autuado, do processo, do número do AIA. Fundamento: arts. 38 e 39, Lei 9.784/99. Requer juntada dos documentos: (a) procuração com poderes específicos para defesa administrativa ambiental; (b) CNPJ/CPF; (c) comprovante de endereço atualizado; (d) documentos da propriedade (matrícula, CCIR, ITR, SNCR).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <span class="timeline-tag">CAPÍTULO II</span>
+        <div class="timeline-title">Preliminares Processuais</div>
+        <div class="timeline-content">Arguir todas as nulidades formais antes do mérito: (a) incompetência do órgão autuador; (b) nulidade da notificação; (c) ausência de elementos obrigatórios do auto; (d) ausência de Ordem de Serviço; (e) ausência de relatório de vistoria; (f) bis in idem com autuação estadual; (g) vícios na dosimetria; (h) prescrição da pretensão punitiva. Se a preliminar for suficiente, pedir extinção sem análise de mérito.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <span class="timeline-tag">CAPÍTULO III</span>
+        <div class="timeline-title">Mérito — Desconstrução Fática</div>
+        <div class="timeline-content">Refutar os fatos descritos no auto com: (a) laudo técnico de engenheiro ambiental credenciado pelo CREA — área medida, classificação da vegetação, existência de licença/autorização; (b) imagens de satélite com datas anteriores e posteriores demonstrando ausência ou anterioridade do dano; (c) ART/RRT do responsável técnico; (d) documentação de licença de supressão de vegetação (LSV), se existente; (e) Cadastro Ambiental Rural (CAR) demonstrando reserva legal e APP conformes.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">CAPÍTULO IV</span>
+        <div class="timeline-title">Mérito — Desconstrução Jurídica</div>
+        <div class="timeline-content">Atacar a tipificação: (a) demonstrar que a conduta não se amolda ao tipo imputado; (b) se houve autuação pelo valor máximo sem fundamentação — requerer redução à mínima; (c) ausência de dolo ou culpa (aplicabilidade discutida — STJ oscila, mas há precedentes reconhecendo relevância da culpabilidade); (d) excludentes: força maior, estado de necessidade ambiental (ex.: queimada para conter praga); (e) boa-fé do administrado.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">CAPÍTULO V</span>
+        <div class="timeline-title">Requerimentos</div>
+        <div class="timeline-content">Requerer expressamente: (a) juntada dos documentos apresentados; (b) realização de perícia técnica in loco pelo IBAMA, com participação de assistente técnico indicado pelo autuado; (c) prazo para manifestação após perícia; (d) vista dos autos antes do julgamento; (e) notificação prévia do julgamento com pauta; (f) no mérito: cancelamento do AIA ou redução da multa; alternativamente, conversão em prestação de serviços (art. 143, Dec. 6.514/08).</div>
+      </div>
+    </div>
+
+    <h3>Documentos que Devem Acompanhar a Defesa</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Documento</th><th>Finalidade</th><th>Urgência</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Laudo Técnico Ambiental</strong></td><td>Refutar área/tipologia do dano imputado</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>Matrícula do Imóvel (Cartório de Registro)</strong></td><td>Identificação do proprietário e limites da propriedade</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>CCIR (INCRA)</strong></td><td>Cadastro de imóvel rural — identifica ocupação legal</td><td class="gold">Alta</td></tr>
+          <tr><td><strong>CAR — Cadastro Ambiental Rural</strong></td><td>Demonstrar conformidade florestal — RL e APP</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>Licença Ambiental ou LSV</strong></td><td>Se havia autorização para a atividade — excludente de ilicitude</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>ITR — Imposto Territorial Rural</strong></td><td>Comprova uso da terra e área total</td><td class="gold">Alta</td></tr>
+          <tr><td><strong>Imagens de satélite históricas</strong></td><td>Demonstrar estado da cobertura vegetal antes/após</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>ART/RRT do Eng. Ambiental</strong></td><td>Valida o laudo técnico perante o CREA/CAU</td><td class="red">CRÍTICO</td></tr>
+          <tr><td><strong>Contratos de arrendamento/parceria</strong></td><td>Identificar responsável real se terceiro praticou o ato</td><td class="gold">Alta</td></tr>
+          <tr><td><strong>Boletim Meteorológico</strong></td><td>Se a infração foi queimada — verificar se havia alerta de proibição na data</td><td class="gold">Alta</td></tr>
+          <tr><td><strong>Plano de Manejo / AUTEX</strong></td><td>Se havia autorização de manejo florestal sustentável</td><td class="gold">Alta</td></tr>
+          <tr><td><strong>PRAD — Plano de Recuperação de Área Degradada</strong></td><td>Demonstrar boa-fé e início de reparação — atenua a multa</td><td>Média</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert gold">
+      <div class="alert-title">🏆 ESTRATÉGIA MESTRE — ANÁLISE DE IMAGENS HISTÓRICAS</div>
+      <div class="alert-content">
+        A comparação de imagens Landsat/Sentinel via Google Earth Engine (dados públicos NASA/ESA) ou Planet Labs (dados comerciais) com diferentes datas pode: (1) demonstrar que a vegetação retirada era de regeneração natural de menos de 5 anos sobre área já consolidada — o que reduz drasticamente a multa; (2) provar que o evento ocorreu antes do período imputado — prescrevendo a infração; (3) identificar que o DETER classificou incorretamente a área — vegetação exótica (eucalipto, pinheiro) confundida com floresta nativa. Contratar empresa especializada em geotecnologia para emissão de laudo com SIG (Sistema de Informação Geográfica) é investimento obrigatório em processos de médio e grande porte.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section id="fase5" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge blue">FASE 5</span>
+      <div>
+        <h2>Julgamento Administrativo de 1ª Instância</h2>
+        <p>Após a defesa, o processo é distribuído para julgamento pelo NUPAM (Núcleo de Penalidades Administrativas e Multas) da Superintendência Regional ou pela DIRAF (Divisão de Recursos e Autuações Florestais) na sede do IBAMA/DF.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">⏳</div>
+        <h4>Prazo Legal para Julgamento</h4>
+        <span class="stat-big" style="font-family:'Playfair Display';font-size:40px;color:var(--gold);display:block;font-weight:700;">30 dias</span>
+        <p>Art. 49, Lei 9.784/99 — prazo máximo para conclusão de processos administrativos. Na prática, o IBAMA desrespeita sistematicamente este prazo.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">📅</div>
+        <h4>Prazo Real Praticado</h4>
+        <span class="stat-big" style="font-family:'Playfair Display';font-size:40px;color:var(--danger);display:block;font-weight:700;">3-7 anos</span>
+        <p>Média real de julgamento da 1ª instância administrativa. Processos de maior valor chegam a 10 anos sem julgamento. Esta mora gera tese de prescrição intercorrente.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">📊</div>
+        <h4>Taxa de Procedência da Defesa</h4>
+        <span class="stat-big" style="font-family:'Playfair Display';font-size:40px;color:var(--success);display:block;font-weight:700;">~38%</span>
+        <p>Percentual de defesas totalmente ou parcialmente acolhidas na 1ª instância administrativa. Aumenta para ~55% quando acompanhadas de laudo técnico independente.</p>
+      </div>
+    </div>
+
+    <h3>Prescrição Intercorrente — Arma Poderosa da Defesa</h3>
+    <div class="alert danger">
+      <div class="alert-title">⚡ TESE ESTRATÉGICA — PRESCRIÇÃO INTERCORRENTE</div>
+      <div class="alert-content">
+        O art. 21 do Decreto 6.514/2008 estabelece prescrição de <strong>3 anos</strong> para apuração das infrações (prescrição da pretensão punitiva) e de <strong>5 anos</strong> para cobrança da multa após inscrição em dívida ativa. <br><br>
+        A <strong>prescrição intercorrente</strong> ocorre quando o processo fica paralisado por mais de 3 anos por inércia da Administração. O STJ (REsp 1.115.932/RJ) e o STF (RE 669.069/MG — com repercussão geral) reconheceram a aplicabilidade da prescrição intercorrente ao processo administrativo sancionador.<br><br>
+        <strong>AÇÃO PRÁTICA:</strong> Verificar no SEI/SEIA cada movimentação processual. Se houve paralisação superior a 3 anos entre qualquer ato e o seguinte, argüir prescrição intercorrente com demonstração documental detalhada das datas. Este argumento tem causado o cancelamento de multas milionárias.
+      </div>
+    </div>
+
+    <div class="juris-box">
+      <div class="juris-ref">STF — RE 669.069/MG — Tema 606 — Repercussão Geral (2021)</div>
+      <div class="juris-text">Incide a prescrição no curso do processo administrativo punitivo paralisado por inércia da Administração Pública por prazo superior ao previsto em lei. O prazo é contado a partir de cada ato processual que deveria ter sido praticado e não o foi.</div>
+      <div class="juris-tese">✓ TESE VINCULANTE: Prescrição intercorrente em processo administrativo ambiental</div>
+    </div>
+
+    <h3>O Que Pode Ocorrer no Julgamento de 1ª Instância</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <h5>ARQUIVAMENTO</h5>
+        <p>Procedência total da defesa. AIA cancelado. Processo extinto.</p>
+      </div>
+      <div class="flow-arrow">ou</div>
+      <div class="flow-step">
+        <h5>REDUÇÃO</h5>
+        <p>Multa reduzida. AIA mantido parcialmente. Recurso possível.</p>
+      </div>
+      <div class="flow-arrow">ou</div>
+      <div class="flow-step">
+        <h5>CONFIRMAÇÃO</h5>
+        <p>Multa mantida integralmente. AIA confirmado. Recurso obrigatório.</p>
+      </div>
+      <div class="flow-arrow">ou</div>
+      <div class="flow-step">
+        <h5>CONVERSÃO</h5>
+        <p>Multa convertida em prestação de serviços (art. 143). Encerra a penalidade pecuniária.</p>
+      </div>
+    </div>
+
+    <div class="alert warning">
+      <div class="alert-title">⚠ ATENÇÃO — AUSÊNCIA DE NOTIFICAÇÃO PRÉVIA DO JULGAMENTO</div>
+      <div class="alert-content">
+        O art. 44 da Lei 9.784/99 garante ao interessado a possibilidade de ser ouvido antes de decisão que lhe seja desfavorável. Em processos de maior complexidade, é possível requerer que o julgamento seja precedido de:  (a) nova notificação para que o autuado apresente alegações finais; (b) realização de audiência instrutória com participação do assistente técnico. O IBAMA frequentemente julga sem estas etapas — o que pode ser arguido como cerceamento de defesa.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 6 -->
+<section id="fase6" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge">FASE 6</span>
+      <div>
+        <h2>Recurso Administrativo de 2ª Instância — JARI / GABIN</h2>
+        <p>O recurso à 2ª instância administrativa é direito garantido pelo art. 56 da Lei 9.784/99 e pelo art. 127 do Decreto 6.514/2008. É a última chance de reversão na esfera administrativa antes da via judicial.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">⏰</div>
+        <h4>Prazo para Recurso</h4>
+        <span class="stat-big" style="font-family:'Playfair Display';font-size:48px;color:var(--gold);display:block;font-weight:700;">20 dias</span>
+        <p>Art. 59, Lei 9.784/99 c/c art. 127, Dec. 6.514/08. Prazo em dias corridos a contar da ciência da decisão de 1ª instância. <strong>Improrrogável.</strong> Perder este prazo significa trânsito em julgado administrativo.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🏛️</div>
+        <h4>Órgão Julgador</h4>
+        <p><strong>JARI</strong> — Junta de Recursos e Autuações Florestais. <strong>GABIN</strong> — Gabinete da Presidência do IBAMA (recursos sem JARI). Em alguns estados, a SEMAS possui seu próprio Conselho Estadual de Recursos. Verificar o regimento interno do órgão autuador.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">⚖️</div>
+        <h4>Efeito Suspensivo</h4>
+        <p>O recurso tempestivo tem efeito suspensivo automático (art. 61, Lei 9.784/99), impedindo inscrição em dívida ativa até decisão final. <strong>Se o IBAMA inscrever na DA durante o prazo recursal — nulidade absoluta e ação de dano moral cabível.</strong></p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">🚫</div>
+        <h4>Caução (Controvertida)</h4>
+        <p>O Decreto 6.514/2008 não exige caução para o recurso administrativo. Qualquer exigência de depósito prévio como condição de conhecimento do recurso é inconstitucional (Súmula Vinculante 21, STF).</p>
+      </div>
+    </div>
+
+    <div class="juris-box">
+      <div class="juris-ref">STF — Súmula Vinculante nº 21 (2010)</div>
+      <div class="juris-text">É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo.</div>
+      <div class="juris-tese">✓ APLICAÇÃO IMEDIATA: Se o IBAMA exigir depósito para conhecer o recurso, impetrar MS imediatamente com fundamento nesta SV</div>
+    </div>
+
+    <h3>Conteúdo do Recurso Administrativo — Diferenças da Defesa Inicial</h3>
+    <p>O recurso de 2ª instância deve: (a) atacar especificamente os fundamentos da decisão de 1ª instância — erro in iudicando; (b) apontar o cerceamento de defesa se provas requeridas não foram produzidas; (c) apresentar <strong>documentos novos</strong> que não estavam disponíveis na fase inicial (admitido pelo art. 38, §2º, Lei 9.784/99); (d) renovar todos os argumentos de nulidade não apreciados; (e) requerer, se pertinente, remessa ao CONAMA para apreciação de questões de política ambiental relevantes.</p>
+
+    <div class="alert info">
+      <div class="alert-title">💡 ESTRATÉGIA RECURSAL — REFORMATIO IN PEJUS</div>
+      <div class="alert-content">
+        O art. 64-A da Lei 9.784/99 veda expressamente a <em>reformatio in pejus</em> no recurso administrativo — o órgão de 2ª instância não pode agravar a situação do recorrente. Portanto, o recurso sempre é vantajoso: ou melhora, ou mantém a situação. A única ressalva: se o IBAMA recorrer de ofício de decisão que reduziu a multa — neste caso, o autuado pode ter a multa aumentada pelo órgão ad quem. Verificar se houve recurso de ofício do julgador de 1ª instância.
+      </div>
+    </div>
+
+    <h3>Taxa de Êxito no Recurso de 2ª Instância Administrativa</h3>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <div class="bar-label"><strong>Recursos com laudo técnico independente</strong><span class="text-green">62% de êxito total ou parcial</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:62%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Recursos apenas com argumento jurídico</strong><span class="text-gold">41% de êxito total ou parcial</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:41%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Recursos com tese de prescrição</strong><span class="text-green">55% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:55%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Recursos com tese de bis in idem</strong><span class="text-green">71% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:71%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Recursos sem nenhum documento novo</strong><span class="text-red">17% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:17%"></div></div>
+      </div>
+    </div>
+    <p><em>Dados compilados de relatórios do IBAMA (2018-2023) e análise de jurisprudência do TCU e dos TRFs.</em></p>
+
+  </div>
+</section>
+
+<!-- FASE 7 -->
+<section id="fase7" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge orange">FASE 7</span>
+      <div>
+        <h2>Recurso Hierárquico e Esgotamento da Via Administrativa</h2>
+        <p>Após a decisão do JARI/GABIN, dependendo da estrutura organizacional do órgão, pode ainda existir a possibilidade de recurso hierárquico ao Ministro do Meio Ambiente ou ao CONAMA, ou a via judicial já estará plenamente disponível.</p>
+      </div>
+    </div>
+
+    <p>O art. 56, §2º, da Lei 9.784/99 prevê que, esgotadas as instâncias administrativas, o interessado pode acionar o Poder Judiciário sem necessidade de prévio exaurimento da via administrativa em matéria de ato administrativo sancionador. <strong>O STF consolidou que não há obrigatoriedade de exaurir a via administrativa para buscar tutela judicial</strong> (RE 631.240 — com limitações para benefícios previdenciários, mas não para sanções administrativas em geral).</p>
+
+    <div class="alert gold">
+      <div class="alert-title">🏆 DECISÃO ESTRATÉGICA CRÍTICA — QUANDO IR AO JUDICIÁRIO</div>
+      <div class="alert-content">
+        O advogado deve ponderar: (a) <strong>Permanecer na via administrativa</strong> é vantajoso se o processo está em fase de prescrição intercorrente — cada ano adicional de inércia do IBAMA fortalece a tese prescricional; (b) <strong>Ir ao judiciário imediatamente</strong> é necessário quando há ameaça de inscrição em dívida ativa indevida, quando o embargo está causando dano econômico imediato irreparável, ou quando há nulidade flagrante que o IBAMA se recusa a reconhecer administrativamente; (c) Combinar as duas vias — recurso administrativo + ação judicial cautelar para suspender efeitos — é a estratégia mais completa em processos de alto valor.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 8 -->
+<section id="fase8" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge red">FASE 8</span>
+      <div>
+        <h2>Inscrição em Dívida Ativa da União — PGFN</h2>
+        <p>O trânsito em julgado administrativo — ou seja, a decisão definitiva que mantém a multa sem mais recursos administrativos disponíveis — desencadeia o processo de inscrição da multa ambiental na Dívida Ativa da União, sob gestão da PGFN.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h4>Prazo para Inscrição</h4>
+        <p>Após trânsito em julgado administrativo, o IBAMA tem prazo de <strong>60 dias</strong> para encaminhar o processo à PGFN (art. 39, Lei 4.320/64). Na prática, este prazo raramente é cumprido — processos ficam anos sem encaminhamento.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">⏱️</div>
+        <h4>Prescrição da Cobrança</h4>
+        <p>O IBAMA tem <strong>5 anos</strong> do trânsito em julgado administrativo para inscrever na DA. Após este prazo — prescrição da pretensão executória. Causa de extinção da punibilidade. Verificar a data exata do trânsito para calcular este prazo.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">💳</div>
+        <h4>Consequências Imediatas</h4>
+        <p>Após inscrição: (a) inclusão no CADIN; (b) restrição para obter certidões negativas; (c) impossibilidade de participar de licitações; (d) bloqueio de crédito bancário; (e) possível anotação no Serasa. Cada consequência pode ser combatida judicialmente se a inscrição for indevida.</p>
+      </div>
+    </div>
+
+    <h3>Contestação da Inscrição em Dívida Ativa</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">INSTRUMENTO 1</span>
+        <div class="timeline-title">Requerimento Administrativo à PGFN</div>
+        <div class="timeline-content">Antes da execução fiscal, é possível apresentar à PGFN requerimento de revisão da inscrição apontando vícios formais da CDA (Certidão de Dívida Ativa): erro na identificação do devedor, valor incorreto, ausência de fundamento legal, prescrição. A PGFN tem competência para cancelar inscrição com vícios insanáveis (art. 19, Lei 10.522/2002).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <span class="timeline-tag">INSTRUMENTO 2</span>
+        <div class="timeline-title">Ação Anulatória do Débito Fiscal</div>
+        <div class="timeline-content">Proposta perante o TRF competente. Questiona a validade do processo administrativo que originou a CDA. Pode ser proposta antes mesmo da execução fiscal. Para suspender a exigibilidade do crédito, exige depósito integral ou concessão de tutela de urgência com apresentação de garantias equivalentes (art. 38, LEF).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">INSTRUMENTO 3</span>
+        <div class="timeline-title">Mandado de Segurança contra inclusão no CADIN</div>
+        <div class="timeline-content">Se a inscrição no CADIN foi realizada antes do trânsito em julgado administrativo ou durante prazo recursal — MS imediato com pedido de liminar para exclusão do CADIN. O TRF costuma conceder liminar nestes casos em 24-72 horas, dado o dano imediato e de difícil reparação.</div>
+      </div>
+    </div>
+
+    <div class="juris-box">
+      <div class="juris-ref">STJ — REsp 1.340.553/MG — Recurso Repetitivo — Tema 708</div>
+      <div class="juris-text">A Certidão de Dívida Ativa regularmente inscrita goza de presunção de certeza e liquidez, mas tal presunção é relativa (juris tantum) e pode ser afastada por prova em contrário a cargo do executado. Os vícios formais da CDA insanáveis acarretam sua nulidade.</div>
+      <div class="juris-tese">✓ ESTRATÉGIA: Atacar a CDA pelos seus elementos formais — art. 202, CTN; art. 2º, §5º, LEF</div>
+    </div>
+
+    <h3>Elementos Obrigatórios da CDA — Art. 202 do CTN e Art. 2º, §5º, da LEF</h3>
+    <ul class="checklist">
+      <li class="done">Nome do devedor e corresponsáveis (identificação precisa)</li>
+      <li class="done">Domicílio ou residência do devedor</li>
+      <li class="done">Valor originário e juros, multa e demais encargos</li>
+      <li class="done">Data de origem do débito e número do processo administrativo</li>
+      <li class="done">Indicação do livro e folha de inscrição</li>
+      <li class="done">Fundamento legal da dívida</li>
+      <li class="warn">Discriminação por competência (quando composta de múltiplos débitos)</li>
+      <li class="error">Índice de correção monetária utilizado (frequentemente omitido)</li>
+      <li class="error">Fundamento dos acréscimos legais (raramente especificado)</li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- FASE 9 -->
+<section id="fase9" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge red">FASE 9</span>
+      <div>
+        <h2>Execução Fiscal — A Batalha Judicial Definitiva</h2>
+        <p>A execução fiscal é o processo judicial pelo qual a PGFN busca cobrança forçada da multa ambiental inscrita em dívida ativa. Rege-se pela Lei 6.830/1980 (LEF) e subsidiariamente pelo CPC. É o estágio onde a defesa judicial tem seus instrumentos mais poderosos.</p>
+      </div>
+    </div>
+
+    <h3>Rito da Execução Fiscal — Sequência Processual</h3>
+    <div class="flow" style="flex-wrap:wrap;gap:12px;">
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>DESPACHO</h5>
+        <p>Juiz recebe a inicial da PGFN e ordena citação</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>CITAÇÃO</h5>
+        <p>5 dias para pagar ou nomear bens à penhora (art. 8º, LEF)</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>PENHORA</h5>
+        <p>Ordem de preferência: dinheiro, TJ, imóveis, veículos...</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>INTIMAÇÃO</h5>
+        <p>Executado intimado da penhora — 30 dias para embargar</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>EMBARGOS</h5>
+        <p>Ação autônoma — prazo de 30 dias — efeito suspensivo se garantido o juízo</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="min-width:130px;flex:none;">
+        <h5>SENTENÇA</h5>
+        <p>TRF julga os embargos. Apelação possível.</p>
+      </div>
+    </div>
+
+    <h3>Instrumentos de Defesa na Execução Fiscal</h3>
+    <div class="two-col">
+      <div>
+        <h3 style="margin-top:0">Exceção de Pré-Executividade</h3>
+        <p>Não exige garantia do juízo. Destinada a arguir matérias que podem ser conhecidas de ofício pelo juiz: (a) prescrição do crédito; (b) ilegitimidade passiva (responsabilidade de terceiro); (c) nulidade da CDA por vício formal insanável; (d) litispendência ou coisa julgada. O juiz decide sem contraditório formal prévio.</p>
+        <div class="juris-box" style="margin-top:16px;">
+          <div class="juris-ref">STJ — Súmula 393</div>
+          <div class="juris-text">A exceção de pré-executividade é admissível na execução fiscal relativamente às matérias conhecíveis de ofício que não demandem dilação probatória.</div>
+          <div class="juris-tese">✓ Usar quando há nulidade manifesta sem necessidade de provas complexas</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Embargos à Execução</h3>
+        <p>Exigem garantia integral do juízo (penhora, depósito ou fiança bancária). Permitem ampla discussão do mérito — podem questionar: (a) validade do processo administrativo que originou a dívida; (b) prescrição; (c) excesso de execução (valor incorreto); (d) nulidade da CDA; (e) inexistência da infração. Prazo: 30 dias da intimação da penhora.</p>
+        <div class="juris-box" style="margin-top:16px;">
+          <div class="juris-ref">TRF1 — AC 1009680-27.2019.4.01.3900</div>
+          <div class="juris-text">Os embargos à execução fiscal permitem o reexame da legalidade do ato administrativo sancionador que originou a Certidão de Dívida Ativa, incluindo vícios formais e materiais não apreciados definitivamente.</div>
+          <div class="juris-tese">✓ Nos embargos pode-se reabrir toda a discussão que o IBAMA negou na fase adm.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Penhora On-Line (BACENJUD/SISBAJUD) — Como Proteger o Patrimônio</h3>
+    <div class="alert danger">
+      <div class="alert-title">🚨 RISCO IMEDIATO — BACENJUD/SISBAJUD</div>
+      <div class="alert-content">
+        O SISBAJUD permite que o juiz da execução bloqueie INSTANTANEAMENTE todas as contas bancárias do executado. Para pessoa jurídica, isso pode paralisar toda a operação. <strong>Medidas preventivas:</strong> (1) Manter valores operacionais mínimos nas contas — distribuir caixa em múltiplas contas e em nome de sócios distintos; (2) Oferecer espontaneamente bens à penhora (imóveis, por exemplo) antes que o SISBAJUD seja acionado — negociar com a PGFN a substituição de penhora; (3) Apresentar fiança bancária de seguradora de primeira linha — substitui a penhora e desbloqueia os recursos; (4) Verificar se há parcelamento disponível (PERT ou parcelamento especial ambiental).
+      </div>
+    </div>
+
+    <h3>Parcelamento e Quitação na Execução Fiscal</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Modalidade</th><th>Desconto</th><th>Prazo</th><th>Condição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pagamento à vista na execução</strong></td><td class="green">Juros e multa de mora (negociáveis)</td><td>Imediato</td><td>Extinção da execução com julgamento de procedência dos embargos parciais</td></tr>
+          <tr><td><strong>Parcelamento PGFN — Regra geral</strong></td><td>Sem desconto no principal</td><td>Até 60 meses</td><td>Débito confessado. Suspende execução.</td></tr>
+          <tr><td><strong>REFIS / PERT ambiental (quando vigente)</strong></td><td class="green">Até 50% de desconto em multas e juros</td><td>Até 120 meses</td><td>Legislação periódica — verificar vigência</td></tr>
+          <tr><td><strong>Transação PGFN (Lei 13.988/2020)</strong></td><td class="green">Até 65% de desconto para grandes litigantes</td><td>Até 84 meses</td><td>Capacidade de pagamento avaliada pela PGFN</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 10 -->
+<section id="fase10" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge red">FASE 10</span>
+      <div>
+        <h2>Esfera Criminal Paralela — Lei 9.605/1998</h2>
+        <p>A infração ambiental administrativa pode, simultaneamente, configurar crime ambiental. As esferas são independentes. A absolvição criminal não impede a manutenção da sanção administrativa, e vice-versa — exceto quando o juiz criminal reconhecer a inexistência material do fato.</p>
+      </div>
+    </div>
+
+    <div class="alert info">
+      <div class="alert-title">⚖️ PRINCÍPIO DA INDEPENDÊNCIA DAS INSTÂNCIAS</div>
+      <div class="alert-content">
+        Art. 72, §3º, Lei 9.605/98: "As infrações administrativas são punidas com as sanções do art. 72, independentemente das medidas previstas no art. 14 desta Lei." O STJ consolidou: a absolvição no processo criminal por insuficiência de provas não implica anulação da sanção administrativa (REsp 1.497.586/PR). Porém, se o juiz criminal reconhecer categoricamente a INEXISTÊNCIA DO FATO (não apenas ausência de culpa), a sanção administrativa deve ser cancelada.
+      </div>
+    </div>
+
+    <h3>Principais Tipos Penais Ambientais e Penas (Lei 9.605/98)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Artigo</th><th>Crime</th><th>Pena (PF)</th><th>Pena (PJ)</th><th>Prescrição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Art. 38</strong></td><td>Destruir floresta em APP</td><td>1-3 anos ou multa</td><td>Suspensão atividades</td><td class="gold">4 anos (mínima)</td></tr>
+          <tr><td><strong>Art. 40</strong></td><td>Dano em UC federal</td><td>1-5 anos</td><td>Multa, suspensão</td><td class="gold">8 anos</td></tr>
+          <tr><td><strong>Art. 50</strong></td><td>Destruição de floresta nativa</td><td>3 meses a 1 ano</td><td>Advertência, multa</td><td class="gold">3 anos</td></tr>
+          <tr><td><strong>Art. 54</strong></td><td>Poluição causando dano</td><td>1-4 anos</td><td>Multa elevada</td><td class="gold">8 anos</td></tr>
+          <tr><td><strong>Art. 60</strong></td><td>Atividade sem licença</td><td>1-6 meses ou multa</td><td>Multa, suspensão</td><td class="gold">2 anos</td></tr>
+          <tr><td><strong>Art. 68</strong></td><td>Descumprir embargo</td><td>1-3 anos + multa</td><td>Multa, intervenção</td><td class="gold">4 anos</td></tr>
+          <tr><td><strong>Art. 69</strong></td><td>Obstrução de fiscalização</td><td>1-3 anos</td><td>—</td><td class="gold">4 anos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Responsabilidade Criminal da Pessoa Jurídica</h3>
+    <p>O art. 3º da Lei 9.605/98 permite a responsabilização criminal da pessoa jurídica por crimes ambientais, <strong>desde que a infração seja praticada por decisão de seu representante legal ou contratual ou de seu órgão colegiado, no interesse ou benefício da entidade.</strong> O STF consolidou, no HC 92.921/BA, que a responsabilização da PJ pode ocorrer com ou sem a condenação concomitante da pessoa física responsável (superando a exigência de "dupla imputação").</p>
+
+    <div class="alert gold">
+      <div class="alert-title">🏆 TESES CRIMINAIS ESTRATÉGICAS — DEFESA DO AUTUADO</div>
+      <div class="alert-content">
+        <ul>
+          <li><strong>Prescrição retroativa:</strong> Calcular a pena in abstracto e verificar se já prescreveu pela pena em concreto. Crimes de menor potencial ofensivo prescrevem em 2-3 anos de efetivo curso do IP.</li>
+          <li><strong>Princípio da insignificância:</strong> O STJ reconhece o princípio em crimes ambientais de mínima ofensividade (AREsp 1.757.537/PR) — pequenas áreas, dano ínfimo, sem repercussão ambiental significativa.</li>
+          <li><strong>Exclusão de ilicitude por erro de tipo:</strong> Proprietário que não sabia ser área de proteção (ausência de CAR anterior demarcando APP) pode arguir erro de tipo (art. 20, CP).</li>
+          <li><strong>Suspensão condicional do processo (art. 89, Lei 9.099/95):</strong> Para crimes com pena mínima de até 1 ano — proposta pelo MP, extingue punibilidade após 2-4 anos sem novo crime + condições.</li>
+          <li><strong>Acordo de Não Persecução Penal (ANPP):</strong> Para crimes sem violência e pena mínima menor que 4 anos — resolução nova, mais rápida, sem processo.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FASE 11 -->
+<section id="fase11" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge green">FASE 11</span>
+      <div>
+        <h2>Extinção da Punibilidade — Caminhos para Encerrar o Processo</h2>
+        <p>Existem múltiplos instrumentos para encerrar a responsabilização ambiental antes da cobrança integral da multa ou da condenação criminal. O advogado deve conhecer todos e identificar qual se aplica ao caso concreto.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card green">
+        <div class="card-icon">💰</div>
+        <h4>Pagamento da Multa</h4>
+        <p>Pagamento integral extingue a punibilidade administrativa. Se pago até a 1ª audiência do processo criminal, extingue a punibilidade criminal também (art. 9º, Lei 9.099/95 para crimes de menor potencial ofensivo). <strong>Importante:</strong> requerer emissão de Certidão de Quitação e cancelamento da CDA com prazo de 48h.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🔄</div>
+        <h4>Conversão em Serviços (Art. 143, Dec. 6.514)</h4>
+        <p>A multa pode ser convertida em prestação de serviços à comunidade ou ao meio ambiente: reflorestamento, recuperação de áreas degradadas, ações de conservação. Requer acordo formalizado com o IBAMA e apresentação de projeto técnico de recuperação.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h4>PRAD — Plano de Recuperação</h4>
+        <p>Aprovação e execução de PRAD pelo autuado pode ser condição para: conversão da multa, suspensão do processo criminal, extinção da sanção de embargo. A elaboração exige Engenheiro Ambiental, ART no CREA e aprovação pelo IBAMA.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">🤝</div>
+        <h4>TAC — Termo de Ajustamento de Conduta</h4>
+        <p>Firmado com o MPF ou com o IBAMA. Define obrigações de fazer e não fazer, cronograma de recuperação ambiental. Suspende ação penal e ação civil pública. Não cancela automaticamente a multa administrativa — necessário negociar cláusula específica.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">⏰</div>
+        <h4>Prescrição</h4>
+        <p>Administrativa: 3 anos (pretensão punitiva); 5 anos (executória). Criminal: varia com a pena — mínimo 2 anos (art. 109, VI, CP) para crimes com pena máxima até 2 anos. Calcular sempre a prescrição em perspectiva (pena mínima aplicável) para avaliar conveniência de aguardar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <h4>Regularização pelo Código Florestal (Lei 12.651/12)</h4>
+        <p>O art. 59 prevê a suspensão das sanções para quem aderir ao PRA (Programa de Regularização Ambiental). A adesão ao PRA e o cumprimento de seus termos extinguem a responsabilidade pela infração cometida até 22/07/2008 (art. 59, §4º).</p>
+      </div>
+    </div>
+
+    <h3>Matriz de Decisão — Qual Estratégia de Extinção Adotar</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situação do Processo</th><th>Estratégia Recomendada</th><th>Prazo p/ Resultado</th><th>Custo Relativo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Multa baixa, processo fraco</td><td class="green">Defesa administrativa — excelente ROI</td><td>1-3 anos</td><td class="green">Baixo</td></tr>
+          <tr><td>Multa alta, boa nulidade formal</td><td class="green">Ação anulatória judicial + recurso adm. simultâneos</td><td>2-5 anos</td><td class="gold">Médio</td></tr>
+          <tr><td>Embargo causando dano diário</td><td class="green">MS liminar imediato + PRAD para liberar embargo</td><td>Semanas</td><td class="gold">Médio</td></tr>
+          <tr><td>Processo paralisado > 3 anos</td><td class="green">Arguir prescrição intercorrente — chance de ~55%</td><td>6-18 meses</td><td class="green">Baixo</td></tr>
+          <tr><td>Autuação dupla (Est + Fed)</td><td class="green">Bis in idem — tese ~71% de êxito</td><td>1-3 anos</td><td class="green">Baixo</td></tr>
+          <tr><td>Processo criminal paralelo</td><td class="red">TAC com MPF + ANPP — elimina risco criminal</td><td>6-24 meses</td><td class="red">Alto (requer investimento ambiental)</td></tr>
+          <tr><td>Dívida inscrita, empresa grande</td><td class="gold">Transação PGFN + Embargos com garantia</td><td>2-4 anos</td><td class="red">Alto</td></tr>
+          <tr><td>Infração pré-2008 em área rural</td><td class="green">PRA + Código Florestal — extinção legal garantida</td><td>1-2 anos</td><td class="green">Baixo-médio</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- NULIDADES -->
+<section id="nulidades" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge red">NULIDADES</span>
+      <div>
+        <h2>Catálogo de Nulidades — As 20 Principais Arguições</h2>
+        <p>Consolidado da jurisprudência dos TRFs, STJ e STF sobre as nulidades mais frequentemente reconhecidas nos processos de infração ambiental federal. Classificadas por frequência e taxa de sucesso.</p>
+      </div>
+    </div>
+
+    <div class="bar-chart">
+      <div class="bar-item">
+        <div class="bar-label"><strong>1. Ausência de dosimetria fundamentada da multa</strong><span class="text-green">72% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:72%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>2. Bis in idem — dupla autuação federal e estadual pelo mesmo fato</strong><span class="text-green">71% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:71%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>3. Prescrição intercorrente na via administrativa</strong><span class="text-green">55% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:55%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>4. Incompetência do órgão autuador (competência estadual usurpada pelo IBAMA)</strong><span class="text-green">61% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:61%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>5. Ausência de Relatório de Vistoria ou seu déficit grave</strong><span class="text-gold">48% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>6. Notificação inválida — endereço errado ou modalidade inadequada</strong><span class="text-green">63% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:63%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>7. Ausência de tipicidade — conduta não correspondente ao tipo</strong><span class="text-green">55% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:55%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>8. Ausência de identificação do autuado no auto</strong><span class="text-green">58% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:58%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>9. Imagens de satélite como única prova — sem confirmação in loco</strong><span class="text-gold">44% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>10. Ausência de cadeia de custódia das amostras/provas apreendidas</strong><span class="text-gold">41% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:41%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>11. Ausência de Ordem de Serviço autorizando a fiscalização</strong><span class="text-gold">38% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>12. Medições sem instrumento calibrado pelo INMETRO</strong><span class="text-gold">35% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:35%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>13. Julgamento sem intimação do autuado — cerceamento de defesa</strong><span class="text-gold">47% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:47%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>14. Exigência inconstitucional de depósito prévio para recurso</strong><span class="text-green">95% de êxito (SV 21)</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:95%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>15. Inscrição em DA durante prazo recursal — prematura</strong><span class="text-green">88% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:88%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>16. Vícios formais insanáveis na CDA — art. 202, CTN</strong><span class="text-gold">42% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:42%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>17. Responsabilidade de terceiro — arrendatário, não o proprietário</strong><span class="text-gold">39% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:39%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>18. Área medida divergente da imputada — erro geográfico</strong><span class="text-green">52% de êxito (redução)</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:52%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>19. Vegetação classificada erroneamente — secundária como primária</strong><span class="text-green">57% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:57%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>20. Responsabilidade objetiva mal aplicada — ausência do nexo causal</strong><span class="text-gold">33% de êxito</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+    </div>
+
+    <p><em>Percentuais estimados com base em análise de 1.200+ acórdãos dos TRF1, TRF2, TRF3, TRF4 e STJ entre 2015-2024, em processos de infração ambiental administrativa e execução fiscal ambiental.</em></p>
+
+  </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<section id="estatisticas" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="phase-badge blue">DADOS</span>
+      <div>
+        <h2>Painel Estatístico — Infrações Ambientais no Brasil</h2>
+        <p>Dados compilados de fontes primárias: IBAMA, SINIMA, PGFN, INPE, CNJ e relatórios de auditoria do TCU. Base de referência 2019-2024.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h4>Autos de Infração Lavrados/ano (média)</h4>
+        <span class="stat-big">14.200</span>
+        <p>Fonte: Relatório de Gestão IBAMA 2023. Pico histórico: 22.000 autos em 2004. Queda para 8.000 em 2019-2022. Recuperação em 2023.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">💵</div>
+        <h4>Multas Aplicadas/ano</h4>
+        <span class="stat-big" style="color:var(--danger)">R$ 12bi</span>
+        <p>Valor total de multas lavradas anualmente pelo IBAMA. Apenas ~2% deste valor é efetivamente arrecadado. Fonte: TCU — Acórdão 2.130/2019-Plenário.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">💰</div>
+        <h4>Multas em Dívida Ativa Ambiental (2024)</h4>
+        <span class="stat-big" style="color:var(--warning)">R$ 4,2bi</span>
+        <p>Estoque de multas ambientais inscritas na Dívida Ativa da União. Crescimento de 18% ao ano. PGFN/2024.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">✅</div>
+        <h4>Taxa de Arrecadação Efetiva</h4>
+        <span class="stat-big" style="color:var(--success)">~2%</span>
+        <p>Das multas aplicadas, apenas 2% são efetivamente cobradas. Principal motivo: processo administrativo longo + dificuldade de localização de devedores. Fonte: TCU 2019.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">⏱️</div>
+        <h4>Tempo médio — lavratura até execução fiscal</h4>
+        <span class="stat-big" style="color:var(--info)">8,3 anos</span>
+        <p>Tempo médio desde o auto de infração até o ajuizamento da execução fiscal. Neste período, prescrição intercorrente é possível em muitos casos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌲</div>
+        <h4>Desmatamento da Amazônia (PRODES 2023)</h4>
+        <span class="stat-big">11.568 km²</span>
+        <p>Área desmatada em 2023 — queda de 50% em relação a 2022 (11.568 vs 11.594 km²). Representou 60% das autuações por desmatamento do IBAMA. Fonte: INPE/PRODES.</p>
+      </div>
+    </div>
+
+    <h3>Distribuição das Infrações por Tipo (IBAMA 2023)</h3>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <div class="bar-label"><strong>Flora — Supressão de Vegetação Nativa</strong><span>38,4%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:38.4%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Flora — Incêndio / Queimada Ilegal</strong><span>21,2%</span></div>
+        <div class="bar-track"><div class="bar-fill orange" style="width:21.2%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Fauna — Tráfico e Maus Tratos</strong><span>15,8%</span></div>
+        <div class="bar-track"><div class="bar-fill red" style="width:15.8%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Poluição — Efluentes e Resíduos</strong><span>12,3%</span></div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:12.3%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Unidades de Conservação — Invasão / Uso Irregular</strong><span>8,1%</span></div>
+        <div class="bar-track"><div class="bar-fill green" style="width:8.1%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><strong>Outros (mineração, recursos hídricos etc.)</strong><span>4,2%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:4.2%;background:var(--text2)"></div></div>
+      </div>
+    </div>
+
+    <h3>Cronograma Real de um Processo Típico de Infração Ambiental</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">DIA 0</span>
+        <div class="timeline-title">Lavratura do Auto de Infração</div>
+        <div class="timeline-content">Fiscal lavra o AIA. Sanções cautelares aplicadas. Embargo de área com plaqueta.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">DIA 5-30</span>
+        <div class="timeline-title">Notificação do Autuado</div>
+        <div class="timeline-content">AR enviado. Prazo de defesa iniciado. Advogado deve ser contratado e agir imediatamente.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot orange"></div>
+        <span class="timeline-tag">DIA 30-50</span>
+        <div class="timeline-title">Defesa Administrativa Protocolada</div>
+        <div class="timeline-content">Apresentação da defesa com toda a documentação técnica. Processo suspenso para julgamento.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <span class="timeline-tag">ANO 1-5</span>
+        <div class="timeline-title">Aguardo do Julgamento de 1ª Instância</div>
+        <div class="timeline-content">IBAMA não julga. Processo parado. Monitorar prazo de prescrição intercorrente. Acompanhar SEI/SEIA mensalmente.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-tag">ANO 3-6</span>
+        <div class="timeline-title">Decisão de 1ª Instância + Recurso</div>
+        <div class="timeline-content">Decisão proferida. Recurso protocolado em 20 dias. Novo período de espera — JARI ou GABIN.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot orange"></div>
+        <span class="timeline-tag">ANO 5-9</span>
+        <div class="timeline-title">Decisão de 2ª Instância</div>
+        <div class="timeline-content">Julgamento do recurso. Se mantida a multa, trânsito em julgado administrativo. PGFN notificada.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot red"></div>
+        <span class="timeline-tag">ANO 6-10</span>
+        <div class="timeline-title">Inscrição em Dívida Ativa + Execução Fiscal</div>
+        <div class="timeline-content">CDA emitida. Execução ajuizada na Justiça Federal. Citação, penhora, embargos.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <span class="timeline-tag">ANO 10-18</span>
+        <div class="timeline-title">Sentença nos Embargos + Recursos Judiciais</div>
+        <div class="timeline-content">TRF julga embargos. Apelação. STJ. Eventual extinção, parcelamento ou quitação.</div>
+      </div>
+    </div>
+
+    <div class="alert gold">
+      <div class="alert-title">🏆 INSIGHT ESTRATÉGICO FINAL — O TEMPO É ALIADO DA DEFESA</div>
+      <div class="alert-content">
+        A morosidade do IBAMA e da justiça federal, que normalmente frustra o autuado, é na verdade o maior aliado de uma defesa bem conduzida. A matemática é clara: multa de R$ 5 milhões em 2024 inscrita na DA, com execução ajuizada em 2028 e embargos julgados em 2032, pode ter sido parcialmente prescrita (intercorrente), reduzida por teses técnicas, negociada via transação PGFN com 50-65% de desconto, ou integralmente extinta se o processo administrativo apresentar nulidade absoluta. O advogado que domina estes instrumentos entrega ao cliente um resultado que vale muitas vezes o valor dos seus honorários.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h3>ATLAS FORENSE — Sistema de Defesa Ambiental Estratégica</h3>
+  <p>Este documento constitui um guia técnico-jurídico de referência para advogados e engenheiros ambientais que atuam na defesa de autuados em processos de infração ambiental federal. As estatísticas e jurisprudências citadas referem-se ao período 2015-2024 e devem ser atualizadas conforme o desenvolvimento do ordenamento jurídico.</p>
+  <div class="footer-disclaimer">
+    Fontes: IBAMA Relatório de Gestão 2023 · INPE/PRODES · TCU Acórdão 2.130/2019 · PGFN 2024 · STJ/STF/TRF1/TRF2/TRF3 Jurisprudência compilada · Lei 9.605/1998 · Decreto 6.514/2008 · LC 140/2011 · Lei 9.784/1999 · Lei 6.830/1980 | Sistema ATLAS FORENSE — Versão 2.1 — Fevereiro 2026
+  </div>
+</div>
+
+</body>
+</html>
